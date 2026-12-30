@@ -15,7 +15,7 @@ The page also has snack and lunch ideas, a daily checklist (saved on that device
 - `index.html`: the page, its styles and the search. `SWAPS` sets what each "Skip it" food suggests instead, and `IDEAS` holds the snack and lunch ideas
 - `icon.png`: the icon shown when the page is added to a phone's Home Screen
 - `foods.js`: the food list, grouped into foods, brand names and fast food. `PLACES` at the bottom lists the restaurant names people can type
-- `fridge-sheet.pdf`: the one-page printable. Edit `fridge-sheet.html`, then print it to PDF (Letter, no margins, background graphics on) to update it
+- `fridge-sheet.pdf` and `fridge-sheet.png`: the one-page printable. The page shows the picture, so remake both after a change. Edit `fridge-sheet.html`, then print it to PDF (Letter, no margins, background graphics on) to update it
 
 There is no build step. Open `index.html` in a browser to run it.
 

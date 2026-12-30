@@ -93,6 +93,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
 .in ol,.in ul:not(.rows){padding-left:24px;margin:8px 0}.in li{margin-bottom:8px}
 .in p{margin-block:8px}
 .in h3{margin-top:16px}
+.in img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:14px}
 .tick{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:10px 0;cursor:pointer;line-height:1.35}
 input[type=checkbox]{width:26px;height:26px;margin:0;accent-color:var(--blue)}
 .rates{display:grid;gap:10px}
@@ -139,6 +140,10 @@ input[type=checkbox]{width:26px;height:26px;margin:0;accent-color:var(--blue)}
 <ol><li><b>Is it sour?</b> Or does the label say citric acid, vinegar, lemon or lime?</li><li><b>Is it sweet?</b> Honey, syrup, juice and dried fruit count.</li><li><b>Does it stick?</b> Chewy, gummy, or turns to paste like crackers.</li></ol>
 <p><span class="pill g">👍 Good choice</span> No to all three.</p><p><span class="pill m">🍽️ Only with meals</span> Yes to one. Fresh whole fruit goes here too.</p><p><span class="pill s">🛑 Skip it</span> Yes to two or three.</p>
 <p>Not sure? Give water, plain milk or cheese.</p></div></details>
+<details id="sheet"><summary>🖨️ Fridge sheet</summary><div class="in">
+<img src="fridge-sheet.png" width="1530" height="1980" loading="lazy" alt="One-page fridge sheet: trades for soda, chips, candy, pastry, ramen and fast food, lists of good choice, only with meals and skip it foods, and the brushing rules.">
+<p><b>To save or print it:</b> press and hold the picture. Tap <b>Save to Photos.</b> Then print it from Photos.</p>
+<p><a id="pdf" target="_blank" rel="noopener" href="https://github.com/mattcerniglia/no-cavities/blob/main/fridge-sheet.pdf">Open the PDF instead</a></p></div></details>
 <details id="browse"><summary>📋 See all the foods</summary><div class="in">
 <p>Tap a color to see only those foods.</p>
 <div class="rates"><button class="rate g" type="button" data-r="g" aria-pressed="false">
@@ -161,7 +166,6 @@ input[type=checkbox]{width:26px;height:26px;margin:0;accent-color:var(--blue)}
 <p><b>Why set snack times?</b> How often teeth meet sugar or acid matters more than how much. Aim for meals and 2 or 3 snacks.</p>
 <p><b>Do they need an alkaline diet?</b> No. What counts is what touches the teeth, and for how long. Do not cut out fruit, grains or whole food groups.</p>
 <label class="tick"><input type="checkbox" id="young"><span>Child under 4? Show choking warnings</span></label></div></details>
-<a class="wide" target="_blank" rel="noopener" href="https://github.com/mattcerniglia/no-cavities/raw/main/fridge-sheet.pdf">🖨️ Print the fridge sheet</a>
 </section>
 
 <section class="urgent"><div class="wrap"><h2>When to get help</h2>
@@ -378,7 +382,7 @@ boxes.forEach(b => b.addEventListener("change", () => {
 }));
 document.addEventListener("visibilitychange", loadDay);
 loadDay();
-if (location.hostname.endsWith("github.io")) document.querySelector("a.wide").href = "fridge-sheet.pdf";
+if (location.hostname.endsWith("github.io")) $("pdf").href = "fridge-sheet.pdf";
 }
 </script>
 </body>
