@@ -8,6 +8,8 @@ A food checker for children with cavities or weak enamel. Type a food, or scroll
 
 Medicines get a fourth label, **Keep giving it**, so nobody stops a medicine because of teeth.
 
+A short daily checklist (brushing and drinks) sits above the search. Checks are saved on that device only and clear each day.
+
 ## Files
 
 - `index.html`: the page, its styles and the search

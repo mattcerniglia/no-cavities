@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No cavities food guide</title>
-<meta name="claude:search" content="A searchable food guide for children with cavities or weak enamel. Type a food to see whether it is a good choice, only for meals, or one to skip, with a short note on how to serve it. Bright mint page with three large colored rating buttons and a long list of foods by group. Also known as a tooth-friendly food checker.">
+<meta name="claude:search" content="A searchable food guide for children with cavities or weak enamel. Type a food to see whether it is a good choice, only for meals, or one to skip, with a short note on how to serve it. A daily checklist of brushing and drink rules sits at the top. Bright mint page with three large colored rating buttons and a long list of foods by group. Also known as a tooth-friendly food checker.">
 <meta name="description" content="Look up any food and see if it is safe for a child with cavities or weak enamel.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
@@ -50,6 +50,26 @@ header p{margin-top:8px;font-size:18px;max-width:56ch}
 <h1>Can they eat this?</h1>
 <p>A food checker for children with cavities or weak enamel. Type a food. See the answer.</p>
 </div></header>
+<style>
+.daily{background:var(--mint);padding-bottom:20px}
+.daily .in{background:var(--bg);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px}
+.daily h2{font-size:22px}
+.daily label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;cursor:pointer;line-height:1.35}
+.daily input{width:26px;height:26px;margin:0;accent-color:var(--g)}
+.daily .note{grid-column:1/-1;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.daily .in{grid-template-columns:1fr}}
+</style>
+<section class="daily" aria-label="Daily checklist"><div class="wrap"><div class="in">
+<div><h2>Every night</h2>
+<label><input type="checkbox" id="d1"><span><b>An adult brushes their teeth</b> with fluoride toothpaste. Do the weakest teeth first.</span></label>
+<label><input type="checkbox" id="d2"><span><b>Spit, but do not rinse.</b></span></label>
+<label><input type="checkbox" id="d3"><span><b>Only water after that,</b> until morning.</span></label></div>
+<div><h2>Every day</h2>
+<label><input type="checkbox" id="d4"><span><b>Only water</b> between meals and snacks.</span></label>
+<label><input type="checkbox" id="d5"><span><b>No juice, soda or sports drinks.</b></span></label>
+<label><input type="checkbox" id="d6"><span><b>Brush in the morning too.</b></span></label></div>
+<p class="note">The checks clear each day. If the dentist just put on fluoride varnish, follow the dentist’s directions for that night.</p>
+</div></div></section>
 <div class="bar"><div class="wrap find">
 <input id="q" type="search" placeholder="Try apple, crackers or juice" aria-label="Search for a food" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button id="clear" type="button" hidden>Clear</button>
@@ -128,13 +148,13 @@ footer ul{padding-left:20px}footer p{margin-top:10px;max-width:76ch}
 </div></section>
 
 <div class="wrap cols">
-<section><h2>Every day</h2>
+<section><h2>Why the daily rules help</h2>
 <ol>
 <li><b>Set meals and 2 or 3 snacks.</b> No food or drinks except water in between. How often teeth meet sugar or acid matters more than how much.</li>
 <li><b>Water in the cup.</b> Tap water with fluoride is best.</li>
-<li><b>Brush twice a day with fluoride toothpaste.</b> Under 3: a smear the size of a grain of rice. Ages 3 to 6: the size of a pea. Age 7 and up: at least the size of a pea. Spit it out, but do not rinse with water. An adult should help until age 7 or 8, then keep checking.</li>
+<li><b>Brush twice a day with fluoride toothpaste.</b> Under 3: a smear the size of a grain of rice. Ages 3 to 6: the size of a pea. Age 7 and up: at least the size of a pea. Spit it out, but do not rinse with water. An adult should help until age 7 or 8. For a child with cavities, keep doing the bedtime brushing after that.</li>
 <li><b>Wait before brushing after acidic food.</b> At least 30 minutes. An hour is better.</li>
-<li><b>After bedtime brushing, only water.</b> No milk or juice in bed.</li>
+<li><b>After bedtime brushing, only water.</b> Milk and juice in bed sit on teeth all night.</li>
 </ol></section>
 <section><h2>They ate something on the skip list?</h2>
 <p>One time will not ruin their teeth. Do this:</p>
@@ -273,6 +293,23 @@ document.querySelectorAll(".rate").forEach(b => b.addEventListener("click", () =
 $("young").addEventListener("change", e => $("out").classList.toggle("young", e.target.checked));
 $("jump").addEventListener("change", e => { const el = $(e.target.value); if (el) el.scrollIntoView(); e.target.value = ""; });
 draw();
+
+// Daily checklist: saved on this device only, cleared when the date changes
+const boxes = [...document.querySelectorAll(".daily input")];
+const today = () => new Date().toLocaleDateString("en-CA");
+let day = "";
+function loadDay() {
+  if (day === today()) return;
+  day = today();
+  let on = [];
+  try { const d = JSON.parse(localStorage.getItem("daily")); if (d && d.day === day) on = d.on; } catch {}
+  boxes.forEach(b => b.checked = on.includes(b.id));
+}
+boxes.forEach(b => b.addEventListener("change", () => {
+  try { localStorage.setItem("daily", JSON.stringify({ day, on: boxes.filter(x => x.checked).map(x => x.id) })); } catch {}
+}));
+document.addEventListener("visibilitychange", loadDay);
+loadDay();
 }
 </script>
 </body>
