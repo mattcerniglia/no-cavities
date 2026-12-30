@@ -71,7 +71,7 @@ header p{margin-top:8px;font-size:18px;max-width:56ch}
 <p class="note">The checks clear each day. If the dentist just put on fluoride varnish, follow the dentist’s directions for that night.</p>
 </div></div></section>
 <div class="bar"><div class="wrap find">
-<input id="q" type="search" placeholder="Try apple, crackers or juice" aria-label="Search for a food" autocomplete="off" autocapitalize="off" spellcheck="false">
+<input id="q" type="search" placeholder="Try apple, Takis or Gatorade" aria-label="Search for a food" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button id="clear" type="button" hidden>Clear</button>
 </div></div>
 <section class="rates" aria-label="What the three answers mean. Tap one to see only those foods."><div class="wrap">
@@ -197,6 +197,7 @@ footer ul{padding-left:20px}footer p{margin-top:10px;max-width:76ch}
 <li><a href="https://headstart.gov/publication/brushing-your-childs-teeth">Head Start: brushing your child’s teeth</a></li>
 <li><a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html">CDC: choking hazards</a></li>
 </ul>
+<p>Brand names are listed only to help you find foods, and belong to their owners. Brands are rated by the type of product, not by lab tests. Recipes change, so check the label. Store brands get the same answer as the name brand.</p>
 <p>Last reviewed December 2026.</p>
 </div></footer>
 
@@ -207,7 +208,8 @@ const $ = id => document.getElementById(id);
 const RATE = { g: "Good choice", m: "Only with meals", s: "Skip it", k: "Keep giving it" };
 const TAG = { a: "acidic", u: "sugary", t: "sticks to teeth" };
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/[^a-z0-9%]+/g, " ").trim();
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/(\w)&(?=\w)/g, "$1").replace(/[^a-z0-9%]+/g, " ").trim();
+const squash = s => norm(s).replace(/ /g, "");
 const STOP = new Set("a an the and or of with can they eat is my for some in on to he she have safe".split(" "));
 
 const all = Object.entries(FOODS).flatMap(([group, rows]) => rows.map(([name, r, tags, text, also = "", choke]) =>
@@ -225,6 +227,9 @@ function dist(a, b) {
 }
 // Berry, berries, potato, potatoes: compare them as the same word
 const stem = w => w.length < 4 ? w : w.replace(/oes$/, "o").replace(/ies$/, "y").replace(/ie$/, "y").replace(/([^s])s$/, "$1");
+
+// Everyday words that also appear in brand names: show the plain food first
+const GENERIC = new Set(Object.entries(FOODS).filter(([g]) => !g.startsWith("Brand")).flatMap(([, r]) => r.flatMap(x => norm(x[0]).split(" ").map(stem))).filter(w => w !== "goldfish"));
 
 // 0 = no match; higher = better
 function score(f, t) {
@@ -244,12 +249,13 @@ function find(q) {
   if (hits.length) {
     // A food called exactly what was typed goes first, e.g. "Apple" before "Apple juice"
     const key = toks.map(stem).join(" ");
-    const same = f => norm(f.name.split(",")[0]).split(" ").map(stem).join(" ") === key;
+    const flat = squash(q), brand = f => f.group.startsWith("Brand") && flat.length > 3 && squash(f.name).includes(flat);
+    const same = f => norm(f.name.split(",")[0]).split(" ").map(stem).join(" ") === key || (!GENERIC.has(key) && brand(f));
     return { hits: [...hits.filter(same), ...hits.filter(f => !same(f))], exact: true };
   }
   hits = rank(f => toks.reduce((n, t) => n + (t.length > 2 ? score(f, t) : 0), 0));
   if (!hits.length) hits = rank(f => Math.max(...toks.map(t => t.length < 4 ? 0 :
-    Math.max(...f.words.map(w => { const d = dist(stem(t), stem(w)), max = t.length > 6 ? 2 : 1; return d <= max ? 3 - d : 0; })))));
+    Math.max(...f.words.map(w => { const d = dist(stem(t), stem(w)), max = t.length > 6 ? 2 : 1; return d <= max ? 3 - d + (f.nameWords.includes(w) ? 0.5 : 0) : 0; })))));
   return { hits: hits.slice(0, 8), exact: false };
 }
 
