@@ -4,46 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No cavities food guide</title>
-<meta name="claude:search" content="A searchable food guide for children with cavities or weak enamel. Type a food, brand or restaurant to see whether it is a good choice, only for meals, or one to skip, with a short note on how to serve it. A daily checklist of brushing and drink rules sits at the top. Bright mint page with three large colored rating buttons and a long list of foods by group. Also known as a tooth-friendly food checker.">
+<meta name="claude:search" content="A searchable food guide for children with cavities or weak enamel. Type a food, brand or restaurant to see whether it is a good choice, only for meals, or one to skip, with a short note on how to serve it. A daily checklist of brushing and drink rules sits at the top. Pink, white, blue and red page with three large colored rating buttons and a long list of foods by group. Also known as a tooth-friendly food checker.">
 <meta name="description" content="Look up any food and see if it is safe for a child with cavities or weak enamel.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2422);--ink:light-dark(#0d2f2d,#eafaf6);--soft:light-dark(#47615f,#a9c6c1);--line:light-dark(#d3e5e1,#25443f);
---mint:light-dark(#a5e8da,#12403a);--field:light-dark(#fff,#0c2422);
---g:light-dark(#167044,#7fe0a6);--gb:light-dark(#d3f4dd,#143f29);--m:light-dark(#7d4a00,#ffd27a);--mb:light-dark(#ffe6a6,#4a3408);--s:light-dark(#a81e2b,#ffaaa8);--sb:light-dark(#ffd6d3,#4d1a1c);--k:light-dark(#1d4f9c,#a9ccff);--kb:light-dark(#d8e7ff,#17335c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#fff;--ink:#14246b;--soft:#4c5a92;--line:#f3c3d5;--band:#ffcfe0;--field:#fff;--blue:#1f4fd1;--red:#cf1530;--pink:#ffd6e5;--rose:#a3124f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:600}
 h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}p{margin:0}
 .wrap{max-width:1080px;margin:auto;padding-inline:16px}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
-.g{--c:var(--g);--b:var(--gb)}.m{--c:var(--m);--b:var(--mb)}.s{--c:var(--s);--b:var(--sb)}.k{--c:var(--k);--b:var(--kb)}
+/* Ratings: solid blue, pink, solid red. Medicine: white with a blue outline */
+.g{--b:var(--blue);--c:#fff;--e:var(--blue)}.m{--b:var(--pink);--c:var(--rose);--e:#f08fb3}.s{--b:var(--red);--c:#fff;--e:var(--red)}.k{--b:#fff;--c:var(--blue);--e:var(--blue)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--mint);padding-block:28px 24px}
+header{background:var(--band);padding-block:28px 24px}
 header h1{font-size:clamp(32px,6vw,50px)}
 header p{margin-top:8px;font-size:18px;max-width:56ch}
-.bar{position:sticky;top:0;z-index:5;background:var(--mint);padding-bottom:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--band);padding-bottom:14px}
 .find{position:relative}
 .find input{width:100%;height:60px;border:2px solid var(--ink);border-radius:16px;background:var(--field);color:var(--ink);font:600 19px "Nunito Sans",system-ui,sans-serif;padding:0 92px 0 18px}
 .find input::placeholder{color:var(--soft);font-weight:400}
 .find input::-webkit-search-cancel-button{display:none}
-.find button{position:absolute;right:24px;top:8px;height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:700 16px "Nunito Sans",sans-serif;padding:0 14px;cursor:pointer}
-.rates{background:var(--mint);padding-bottom:28px}
+.find input:focus-visible{border-color:var(--blue)}
+.find button{position:absolute;right:24px;top:8px;height:44px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 16px "Nunito Sans",sans-serif;padding:0 14px;cursor:pointer}
+.rates{background:var(--band);padding-bottom:28px}
 .rates .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.rate{background:var(--b);color:var(--c);border:3px solid transparent;border-radius:18px;padding:16px;text-align:left;font:inherit;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.rate{background:var(--b);color:var(--c);border:3px solid var(--e);border-radius:18px;padding:16px;text-align:left;font:inherit;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
 .rate svg{width:68px;height:68px;grid-row:span 2}
 .rate b{font:600 24px/1.1 Fredoka,sans-serif}
-.rate span{color:var(--ink);font-size:16px;line-height:1.35}
-.rate[aria-pressed=true]{border-color:var(--c)}
+.rate.m{background:#fff}
+.rate span{font-size:16px;line-height:1.35}
+.rate[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
 @media(max-width:860px){.rates .wrap{grid-template-columns:1fr;gap:10px}.rate{padding:10px 14px}.rate svg{width:52px;height:52px}.rate b{font-size:21px}}
 </style>
 <header><div class="wrap">
@@ -51,11 +51,11 @@ header p{margin-top:8px;font-size:18px;max-width:56ch}
 <p>A food checker for children with cavities or weak enamel. Type a food, a brand or a restaurant. See the answer.</p>
 </div></header>
 <style>
-.daily{background:var(--mint);padding-bottom:20px}
+.daily{background:var(--band);padding-bottom:20px}
 .daily .in{background:var(--bg);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px}
 .daily h2{font-size:22px}
 .daily label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;cursor:pointer;line-height:1.35}
-.daily input{width:26px;height:26px;margin:0;accent-color:var(--g)}
+.daily input{width:26px;height:26px;margin:0;accent-color:var(--blue)}
 .daily .note{grid-column:1/-1;font-size:15px;color:var(--soft)}
 @media(max-width:700px){.daily .in{grid-template-columns:1fr}}
 </style>
@@ -76,13 +76,13 @@ header p{margin-top:8px;font-size:18px;max-width:56ch}
 </div></div>
 <section class="rates" aria-label="What the three answers mean. Tap one to see only those foods."><div class="wrap">
 <button class="rate g" type="button" data-r="g" aria-pressed="false">
-<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M6 40 48 14c8 3 13 11 14 26z" fill="#ffd34d"/><path d="M6 40h56v16H6z" fill="#f5b92e"/><circle cx="22" cy="48" r="4" fill="#d99712"/><circle cx="44" cy="47" r="5" fill="#d99712"/><ellipse cx="43" cy="29" rx="6" ry="4" fill="#e8ab22"/></svg>
+<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M14 8h40l-5 52H19z" fill="#bcd3ff"/><path d="M16 22h36l-3.500 36H19.500z" fill="#fff"/><path d="M40 22h12l-3.500 36H38z" fill="#e3ecff"/><path d="M14 8h40l-.6 5H14.600z" fill="#fff"/></svg>
 <b>Good choice</b><span>Fine for meals and snacks.</span></button>
 <button class="rate m" type="button" data-r="m" aria-pressed="false">
-<svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="28" fill="#f58a1f"/><circle cx="34" cy="34" r="24" fill="#ffe3b8"/><g fill="#ffa63d"><path id="w" d="M34 31 26 14q8-5 16 0z"/><use href="#w" transform="rotate(60 34 34)"/><use href="#w" transform="rotate(120 34 34)"/><use href="#w" transform="rotate(180 34 34)"/><use href="#w" transform="rotate(240 34 34)"/><use href="#w" transform="rotate(300 34 34)"/></g></svg>
+<svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="35" cy="34" r="22" fill="#ffb3cd"/><circle cx="35" cy="34" r="15" fill="#fff"/><circle cx="30" cy="31" r="5" fill="#cf1530"/><circle cx="40" cy="31" r="5" fill="#cf1530"/><rect x="27" y="38" width="16" height="5" rx="2.500" fill="#1f4fd1"/><path d="M4 12v10M8 12v10M6 22v34M4 22h4" stroke="#1f4fd1" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M63 56V12c-4 4-5 12-4 20h4" stroke="#1f4fd1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#1f4fd1"/></svg>
 <b>Only with meals</b><span>Not as a snack. Give water after.</span></button>
 <button class="rate s" type="button" data-r="s" aria-pressed="false">
-<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 40v24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M34 40v24" stroke="#c9b8b6" stroke-width="2" stroke-linecap="round" transform="translate(1.5)"/><circle cx="34" cy="25" r="20" fill="#e5384a"/><path d="M34 25c0-6 9-6 9 1s-10 12-17 6-5-19 6-20 18 7 16 17" fill="none" stroke="#ffc1c4" stroke-width="4" stroke-linecap="round"/></svg>
+<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 40v24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="25" r="21" fill="#fff"/><circle cx="34" cy="25" r="18" fill="#ff8fb5"/><path d="M34 25c0-6 9-6 9 1s-10 12-17 6-5-19 6-20 18 7 16 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
 <b>Skip it</b><span>Hard on teeth. If they do eat it: with a meal, then water.</span></button>
 </div></section>
 
@@ -91,26 +91,26 @@ header p{margin-top:8px;font-size:18px;max-width:56ch}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
 .top p{font-weight:700}
 nav{display:flex;flex-wrap:wrap;gap:8px}
-nav button{min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:600 16px "Nunito Sans",sans-serif;padding:0 12px;cursor:pointer}
-.kind{padding-top:36px}
+nav button{min-height:44px;border:2px solid var(--blue);border-radius:12px;background:var(--field);color:var(--ink);font:600 16px "Nunito Sans",sans-serif;padding:0 12px;cursor:pointer}
+.kind{padding-top:36px;color:var(--blue)}
 summary{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line);cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary h2{font-size:21px;flex:1;padding-block:8px}
 summary span{color:var(--soft)}
-summary::after{content:"";width:10px;height:10px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 6px 6px 4px}
+summary::after{content:"";width:10px;height:10px;border:solid var(--blue);border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 6px 6px 4px}
 details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
 .grp h3 small{display:block;font:400 15px/1.3 "Nunito Sans",sans-serif;color:var(--soft)}
 
 .grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:32px}
 .grp li{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-content:start}
 .grp h3{line-height:1.25}
-.pill{background:var(--b);color:var(--c);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap;align-self:start}
+.pill{background:var(--b);color:var(--c);box-shadow:inset 0 0 0 2px var(--e);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap;align-self:start}
 .grp li p{grid-column:1/-1}
 .tags{color:var(--soft);font-size:15px}
 .choke{font-size:15px;font-weight:700}
 #out:not(.young) .choke{display:none}
 .kid{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.kid input{width:22px;height:22px;margin:0;accent-color:var(--g)}
+.kid input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
 .none{border:2px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
 .none a{font-weight:700}
 </style>
@@ -123,7 +123,7 @@ details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
 </main>
 
 <style>
-.ask{background:var(--mint);padding-block:44px}
+.ask{background:var(--band);padding-block:44px}
 .ask ol{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ask li{background:var(--bg);border-radius:18px;padding:18px}
 .ask li p{margin-top:6px}
@@ -134,7 +134,7 @@ details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
 .cols ul,.cols ol{padding-left:22px;margin:14px 0 0}.cols li{margin-bottom:10px}
 .cols p{margin-top:12px}
-.urgent{background:var(--sb);padding-block:32px}
+.urgent{background:var(--red);color:#fff;padding-block:32px}
 .urgent p{margin-top:10px;max-width:70ch}
 footer{padding-block:36px 56px;font-size:15px;color:var(--soft)}
 footer h2{color:var(--ink);font-size:22px}
