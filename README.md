@@ -13,7 +13,7 @@ A short daily checklist (brushing and drinks) sits above the search. Checks are 
 ## Files
 
 - `index.html`: the page, its styles and the search
-- `foods.js`: the food list
+- `foods.js`: the food list, grouped into foods, brand names and fast food. `PLACES` at the bottom lists the restaurant names people can type
 
 There is no build step. Open `index.html` in a browser to run it.
 
