@@ -1,0 +1,36 @@
+# No cavities
+
+A food checker for children with cavities or weak enamel. Type a food, or scroll the list, and see one of three answers:
+
+- **Good choice**: fine for meals and snacks
+- **Only with meals**: not as a snack, water after
+- **Skip it**: hard on teeth
+
+Medicines get a fourth label, **Keep giving it**, so nobody stops a medicine because of teeth.
+
+## Files
+
+- `index.html`: the page, its styles and the search
+- `foods.js`: the food list
+
+There is no build step. Open `index.html` in a browser to run it.
+
+## Put it online
+
+In the repo on GitHub: **Settings > Pages > Deploy from a branch > main > / (root) > Save**.
+
+## Add or change a food
+
+Edit `foods.js`. Each food is one line, and the format is explained at the top of the file:
+
+```js
+["Pear", "m", "au", "Same rule as apples: at a meal, with cheese if you can. Then water.", "asian bartlett", "cut"],
+```
+
+Put brand names and nicknames in the fifth slot so people can find the food by them.
+
+## How the ratings were set
+
+Each food was judged on acidity, sugar, and how long it clings to teeth, then rated cautiously for a child who is already at risk. The ratings are a judgment, not an official score. Sources are linked at the bottom of the page.
+
+General information only. It does not replace the advice of a child's dentist or doctor, and it does not cover allergies.
