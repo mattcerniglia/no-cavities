@@ -56,6 +56,8 @@ header p{margin-top:8px;font-size:18px;max-width:56ch}
 .daily h2{font-size:22px}
 .daily label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;cursor:pointer;line-height:1.35}
 .daily input{width:26px;height:26px;margin:0;accent-color:var(--blue)}
+.sheet{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;justify-self:start}
+@media(max-width:700px){.daily .sheet{justify-self:stretch}}
 .daily .note{grid-column:1/-1;font-size:15px;color:var(--soft)}
 @media(max-width:700px){.daily .in{grid-template-columns:1fr}}
 </style>
@@ -69,6 +71,7 @@ header p{margin-top:8px;font-size:18px;max-width:56ch}
 <label><input type="checkbox" id="d5"><span><b>No juice, soda or sports drinks.</b></span></label>
 <label><input type="checkbox" id="d6"><span><b>Brush in the morning too.</b></span></label></div>
 <p class="note">The checks clear each day. If the dentist just put on fluoride varnish, follow the dentist’s directions for that night.</p>
+<a class="sheet" href="https://github.com/mattcerniglia/no-cavities/raw/main/fridge-sheet.pdf">Download the fridge sheet</a>
 </div></div></section>
 <div class="bar"><div class="wrap find">
 <input id="q" type="search" placeholder="Try apple, Takis or Arby’s" aria-label="Search for a food" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -139,7 +142,7 @@ details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
 footer{padding-block:36px 56px;font-size:15px;color:var(--soft)}
 footer h2{color:var(--ink);font-size:22px}
 footer ul{padding-left:20px}footer p{margin-top:10px;max-width:76ch}
-@media print{.bar,.rates,.top,.kid{display:none}.grp li{break-inside:avoid}}
+@media print{.bar,.rates,.top,.kid,.sheet{display:none}.grp li{break-inside:avoid}}
 </style>
 <section class="ask" id="not-listed"><div class="wrap">
 <h2>Food not on the list? Ask 3 questions</h2>
@@ -187,6 +190,8 @@ footer ul{padding-left:20px}footer p{margin-top:10px;max-width:76ch}
 <p>No. What counts is what touches the teeth, and for how long. Sour food wears enamel directly. Sugar and starch feed germs that make acid.</p>
 <p>Do not cut out fruit, grains or whole food groups. Children need them to grow. Serve them at meals.</p></section>
 </div>
+
+<section class="wrap" style="padding-bottom:44px"><h2>Put it on the fridge</h2><p style="margin:12px 0 16px">One page with the daily rules, the most common foods, and room to write in your own.</p><a class="sheet" href="https://github.com/mattcerniglia/no-cavities/raw/main/fridge-sheet.pdf">Download the fridge sheet</a></section>
 
 <section class="urgent"><div class="wrap">
 <h2>When to get help</h2>
@@ -324,6 +329,9 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
 }));
 addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
 draw();
+
+// On the live site, download the copy that sits next to this page
+if (location.hostname.endsWith("github.io")) document.querySelectorAll(".sheet").forEach(a => { a.href = "fridge-sheet.pdf"; a.download = "fridge-sheet.pdf"; });
 
 // Daily checklist: saved on this device only, cleared when the date changes
 const boxes = [...document.querySelectorAll(".daily input")];

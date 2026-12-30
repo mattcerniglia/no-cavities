@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Fridge sheet</title>
+<style>
+@page{size:letter;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:8.5in;height:11in;padding:.45in .5in;font:12pt/1.32 "Nunito Sans","Inter",Arial,sans-serif;color:#14246b;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:flex;flex-direction:column;gap:.15in}
+h1{font-size:27pt;line-height:1}h2{font-size:15pt;line-height:1.15}
+.rules{background:#ffcfe0;border-radius:14px;padding:.14in .2in;display:grid;grid-template-columns:1fr 1fr;gap:0 .3in}
+.rules li,.oops li{margin-left:.22in}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:.14in;flex:1}
+.c{border:3px solid var(--e);border-radius:14px;overflow:hidden}
+.c h2{background:var(--b);color:var(--t);padding:.07in .13in}
+.c h2 small{display:block;font-size:11pt;font-weight:400}
+.c ul{list-style:none;padding:.07in .13in}.c li{padding:1.500pt 0}
+.c b{display:block;margin-top:5pt}.c b:first-child{margin-top:0}
+.g{--e:#1f4fd1;--b:#1f4fd1;--t:#fff}.m{--e:#e0709a;--b:#ffd6e5;--t:#a3124f}.s{--e:#cf1530;--b:#cf1530;--t:#fff}
+.oops{border:2px solid #14246b;border-radius:14px;padding:.1in .2in}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:.06in .3in}
+.own div{border-bottom:1.500px solid #14246b;height:.29in;display:flex;align-items:end}
+</style></head><body>
+<h1>Can they eat this?</h1>
+<section class="rules">
+<div><h2>Every night</h2><ol><li><b>An adult brushes their teeth</b> with fluoride toothpaste. Weakest teeth first.</li><li><b>Spit, but do not rinse.</b></li><li><b>Only water after that,</b> until morning.</li></ol></div>
+<div><h2>Every day</h2><ol><li><b>Only water</b> between meals and snacks.</li><li><b>No juice, soda or sports drinks.</b></li><li><b>Brush in the morning too.</b></li></ol></div>
+</section>
+<section class="cols">
+<div class="c g"><h2>Good choice<small>Meals and snacks</small></h2><ul>
+<li><b>Drinks</b>Water, plain milk</li>
+<li><b>Snacks</b>Cheese or string cheese</li><li>Plain yogurt</li><li>Boiled egg</li><li>Nuts, not honey roasted</li><li>Turkey rolled in cheese</li>
+<li><b>Fruit and vegetables</b>Melon, watermelon</li><li>Carrots, cucumber</li><li>Celery, bell pepper</li><li>Broccoli, green beans</li>
+<li><b>Meals</b>Chicken, beef, fish</li><li>Eggs, beans</li></ul></div>
+<div class="c m"><h2>Only with meals<small>Then water</small></h2><ul>
+<li><b>Fruit</b>Apples, bananas, grapes</li><li>Oranges, berries</li>
+<li><b>Bread and grains</b>Sandwich bread</li><li>Rice, pasta</li><li>Plain Cheerios with milk</li>
+<li><b>Meals</b>Pizza, mac and cheese</li><li>Chicken nuggets, fries</li><li>Peanut butter</li>
+<li><b>Other</b>Flavored yogurt</li><li>Ketchup, a little</li><li>Plain chocolate or ice cream, as a treat</li></ul></div>
+<div class="c s"><h2>Skip it<small>Hard on teeth</small></h2><ul>
+<li><b>Drinks</b>Juice, even 100%</li><li>Soda, even diet or zero</li><li>Gatorade, Capri Sun</li><li>Chocolate milk</li>
+<li><b>Snacks</b>Goldfish, Cheez-Its</li><li>Chips, Takis, pretzels</li><li>Fruit snacks, raisins</li><li>Fruit pouches</li><li>Granola bars</li>
+<li><b>Sweets</b>Gummy and sour candy</li><li>Lollipops, cookies</li><li>Sugary cereal, Pop-Tarts</li></ul></div>
+</section>
+<section class="oops"><h2>Ate something on the skip list?</h2><p><b>1.</b> Drink or swish water. <b>2.</b> Eat a piece of cheese. <b>3.</b> Wait 30 minutes, then brush.</p></section>
+<section><h2>Our foods and the answer</h2><div class="own"><div></div><div></div><div></div><div></div><div></div><div></div><div>Dentist:</div><div>Next visit:</div></div></section>
+<p style="font-size:11pt">Never skip a medicine because of teeth. Follow the dentist if they say something different. Face or jaw swelling with fever, or trouble breathing or swallowing: <b>call 911 or go to the ER.</b></p>
+</body></html>
