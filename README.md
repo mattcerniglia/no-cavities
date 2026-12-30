@@ -1,18 +1,19 @@
 # No cavities
 
-A food checker for children with cavities or weak enamel. Type a food, or scroll the list, and see one of three answers:
+A very simple food checker for children with cavities or weak enamel. Type a food, a brand or a restaurant and get one big answer:
 
-- **Good choice**: fine for meals and snacks
-- **Only with meals**: not as a snack, water after
-- **Skip it**: hard on teeth
+- 👍 **Good choice**: fine for meals and snacks
+- 🍽️ **Only with meals**: not as a snack, water after
+- 🛑 **Skip it**: hard on teeth, with something to have instead
 
-Medicines get a fourth label, **Keep giving it**, so nobody stops a medicine because of teeth.
+Medicines get a fourth label, 💊 **Keep giving it**, so nobody stops a medicine because of teeth.
 
-A short daily checklist (brushing and drinks) sits above the search. Checks are saved on that device only and clear each day.
+The page also has snack and lunch ideas, a daily checklist (saved on that device only, cleared each day), a full list to browse, and a printable fridge sheet.
 
 ## Files
 
-- `index.html`: the page, its styles and the search
+- `index.html`: the page, its styles and the search. `SWAPS` sets what each "Skip it" food suggests instead, and `IDEAS` holds the snack and lunch ideas
+- `icon.png`: the icon shown when the page is added to a phone's Home Screen
 - `foods.js`: the food list, grouped into foods, brand names and fast food. `PLACES` at the bottom lists the restaurant names people can type
 - `fridge-sheet.pdf`: the one-page printable. Edit `fridge-sheet.html`, then print it to PDF (Letter, no margins, background graphics on) to update it
 

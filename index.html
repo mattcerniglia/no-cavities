@@ -4,21 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No cavities food guide</title>
-<meta name="claude:search" content="A searchable food guide for children with cavities or weak enamel. Type a food, brand or restaurant to see whether it is a good choice, only for meals, or one to skip, with a short note on how to serve it. A daily checklist of brushing and drink rules sits at the top. Pink, white, blue and red page with three large colored rating buttons and a long list of foods by group. Also known as a tooth-friendly food checker.">
-<meta name="description" content="Look up any food and see if it is safe for a child with cavities or weak enamel.">
+<meta name="claude:search" content="A very simple food checker for children with cavities or weak enamel. Type a food, brand or restaurant and one large colored answer appears: good choice, only with meals, or skip it, with something to give instead. Pink, white, blue and red page with snack and lunch ideas, a daily checklist and a printable fridge sheet. Also known as a tooth-friendly food guide.">
+<meta name="description" content="Type a food and see if it is safe for a child with cavities or weak enamel.">
+<meta name="apple-mobile-web-app-title" content="Food Check">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#fff;--ink:#14246b;--soft:#4c5a92;--line:#f3c3d5;--band:#ffcfe0;--field:#fff;--blue:#1f4fd1;--red:#cf1530;--pink:#ffd6e5;--rose:#a3124f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
-body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:600}
-h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}p{margin:0}
-.wrap{max-width:1080px;margin:auto;padding-inline:16px}
-a{color:inherit}
+html{scroll-padding-top:100px}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:18px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;line-height:1.15;margin:0;font-weight:600}
+p{margin:0}a{color:var(--blue)}
+.wrap{max-width:760px;margin:auto;padding-inline:16px}
+button{font-family:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
-/* Ratings: solid blue, pink, solid red. Medicine: white with a blue outline */
 .g{--b:var(--blue);--c:#fff;--e:var(--blue)}.m{--b:var(--pink);--c:var(--rose);--e:#f08fb3}.s{--b:var(--red);--c:#fff;--e:var(--red)}.k{--b:#fff;--c:var(--blue);--e:var(--blue)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -26,181 +28,147 @@ a{color:inherit}
 <body>
 
 <style>
-header{background:var(--band);padding-block:28px 24px}
-header h1{font-size:clamp(32px,6vw,50px)}
-header p{margin-top:8px;font-size:18px;max-width:56ch}
-.bar{position:sticky;top:0;z-index:5;background:var(--band);padding-bottom:14px}
+header{background:var(--band);padding-block:28px 14px}
+header h1{font-size:clamp(34px,8vw,48px)}
+.bar{position:sticky;top:0;z-index:5;background:var(--band);padding-block:8px 18px}
 .find{position:relative}
-.find input{width:100%;height:60px;border:2px solid var(--ink);border-radius:16px;background:var(--field);color:var(--ink);font:600 19px "Nunito Sans",system-ui,sans-serif;padding:0 92px 0 18px}
+.find input{width:100%;height:68px;border:3px solid var(--blue);border-radius:18px;background:#fff;color:var(--ink);font:600 21px "Nunito Sans",system-ui,sans-serif;padding:0 100px 0 18px}
 .find input::placeholder{color:var(--soft);font-weight:400}
 .find input::-webkit-search-cancel-button{display:none}
-.find input:focus-visible{border-color:var(--blue)}
-.find button{position:absolute;right:24px;top:8px;height:44px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 16px "Nunito Sans",sans-serif;padding:0 14px;cursor:pointer}
-.rates{background:var(--band);padding-bottom:28px}
-.rates .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.rate{background:var(--b);color:var(--c);border:3px solid var(--e);border-radius:18px;padding:16px;text-align:left;font:inherit;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
-.rate svg{width:68px;height:68px;grid-row:span 2}
-.rate b{font:600 24px/1.1 Fredoka,sans-serif}
-.rate.m{background:#fff}
-.rate span{font-size:16px;line-height:1.35}
-.rate[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
-@media(max-width:860px){.rates .wrap{grid-template-columns:1fr;gap:10px}.rate{padding:10px 14px}.rate svg{width:52px;height:52px}.rate b{font-size:21px}}
+.find button{position:absolute;right:26px;top:11px;height:46px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;padding:0 14px}
 </style>
-<header><div class="wrap">
-<h1>Can they eat this?</h1>
-<p>A food checker for children with cavities or weak enamel. Type a food, a brand or a restaurant. See the answer.</p>
-</div></header>
-<style>
-.daily{background:var(--band);padding-bottom:20px}
-.daily .in{background:var(--bg);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px}
-.daily h2{font-size:22px}
-.daily label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;cursor:pointer;line-height:1.35}
-.daily input{width:26px;height:26px;margin:0;accent-color:var(--blue)}
-.sheet{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;justify-self:start}
-@media(max-width:700px){.daily .sheet{justify-self:stretch}}
-.daily .note{grid-column:1/-1;font-size:15px;color:var(--soft)}
-@media(max-width:700px){.daily .in{grid-template-columns:1fr}}
-</style>
-<section class="daily" aria-label="Daily checklist"><div class="wrap"><div class="in">
-<div><h2>Every night</h2>
-<label><input type="checkbox" id="d1"><span><b>An adult brushes their teeth</b> with fluoride toothpaste. Do the weakest teeth first.</span></label>
-<label><input type="checkbox" id="d2"><span><b>Spit, but do not rinse.</b></span></label>
-<label><input type="checkbox" id="d3"><span><b>Only water after that,</b> until morning.</span></label></div>
-<div><h2>Every day</h2>
-<label><input type="checkbox" id="d4"><span><b>Only water</b> between meals and snacks.</span></label>
-<label><input type="checkbox" id="d5"><span><b>No juice, soda or sports drinks.</b></span></label>
-<label><input type="checkbox" id="d6"><span><b>Brush in the morning too.</b></span></label></div>
-<p class="note">The checks clear each day. If the dentist just put on fluoride varnish, follow the dentist’s directions for that night.</p>
-<a class="sheet" href="https://github.com/mattcerniglia/no-cavities/raw/main/fridge-sheet.pdf">Download the fridge sheet</a>
-</div></div></section>
+<header><div class="wrap"><h1>Can I eat this? 🦷</h1></div></header>
 <div class="bar"><div class="wrap find">
-<input id="q" type="search" placeholder="Try apple, Takis or Arby’s" aria-label="Search for a food" autocomplete="off" autocapitalize="off" spellcheck="false">
+<input id="q" type="search" placeholder="Type any food" aria-label="Type any food, brand or restaurant" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
 <button id="clear" type="button" hidden>Clear</button>
 </div></div>
-<section class="rates" aria-label="What the three answers mean. Tap one to see only those foods."><div class="wrap">
-<button class="rate g" type="button" data-r="g" aria-pressed="false">
-<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M14 8h40l-5 52H19z" fill="#bcd3ff"/><path d="M16 22h36l-3.500 36H19.500z" fill="#fff"/><path d="M40 22h12l-3.500 36H38z" fill="#e3ecff"/><path d="M14 8h40l-.6 5H14.600z" fill="#fff"/></svg>
+
+<style>
+#answer{padding-block:20px 40px}
+.big{background:var(--b);color:var(--c);border:3px solid var(--e);border-radius:24px;padding:22px}
+.big strong{display:block;font:600 clamp(32px,9vw,52px)/1 Fredoka,sans-serif}
+.big strong i{font-style:normal;margin-right:.25em}
+.big h2{font-size:24px;margin-top:12px}
+.big h2 small{font:400 17px "Nunito Sans",sans-serif;display:block}
+.big p{margin-top:8px;font-size:19px}
+.big .now{font-weight:700}
+.swap{background:#fff;color:var(--ink);border-radius:16px;padding:14px 16px;margin-top:16px}
+.swap b{display:block;color:var(--blue)}
+.lead{font-size:24px;margin:26px 0 4px}
+.lead:first-child{margin-top:0}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.rows h3{font-size:20px}
+.rows h3 small{display:block;font:400 15px/1.3 "Nunito Sans",sans-serif;color:var(--soft)}
+.rows p{grid-column:1/-1;font-size:17px}
+.pill{background:var(--b);color:var(--c);box-shadow:inset 0 0 0 2px var(--e);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap;align-self:start}
+.choke{font-weight:700}
+body:not(.young) .choke{display:none}
+.wide{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:16px;border:2px solid var(--blue);border-radius:16px;background:#fff;color:var(--blue);font-weight:700;font-size:18px;text-decoration:none}
+.solid{background:var(--blue);color:#fff}
+</style>
+<main id="answer" class="wrap" hidden aria-live="polite"></main>
+
+<div id="home">
+<style>
+.quick{background:var(--band);padding-bottom:26px}
+.quick p{font-weight:700;margin-bottom:8px}
+.quick div div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.quick button{min-height:56px;border:0;border-radius:16px;background:#fff;color:var(--ink);font-weight:700;font-size:17px;padding:8px 4px}
+.quick i{display:block;font-style:normal;font-size:30px;line-height:1.2}
+.idea{padding-top:26px}
+.idea .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.idea .two .wide{margin:0}
+#pick{border:3px solid var(--blue);border-radius:20px;padding:18px;margin-top:12px;font-size:21px;font-weight:700}
+#pick small{display:block;font-weight:400;font-size:17px;color:var(--soft);margin-top:4px}
+.menu{padding-block:26px 40px}
+.menu>details{border-bottom:2px solid var(--line)}
+summary{gap:10px}
+.menu>details>summary{justify-content:flex-start;font:600 21px/1.2 Fredoka,sans-serif;min-height:66px}
+summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;border:solid var(--blue);border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 6px 6px auto}
+details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.in{padding-bottom:22px}
+.in ol,.in ul:not(.rows){padding-left:24px;margin:8px 0}.in li{margin-bottom:8px}
+.in p{margin-block:8px}
+.in h3{margin-top:16px}
+.tick{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:10px 0;cursor:pointer;line-height:1.35}
+input[type=checkbox]{width:26px;height:26px;margin:0;accent-color:var(--blue)}
+.rates{display:grid;gap:10px}
+.rate{background:var(--b);color:var(--c);border:3px solid var(--e);border-radius:18px;padding:10px 14px;text-align:left;font-size:16px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
+.rate i{font-style:normal;font-size:34px;line-height:1;grid-row:span 2}
+.rate b{font:600 21px/1.1 Fredoka,sans-serif}
+.rate[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
+.kind{font-size:24px;color:var(--blue);padding-top:26px}
+.grp>summary{min-height:54px;border-bottom:1px solid var(--line);font-weight:700}
+.grp>summary::after{margin-left:4px}
+.grp>summary span{margin-left:auto;margin-right:4px;color:var(--soft);font-weight:400}
+.urgent{background:var(--red);color:#fff;padding-block:28px}
+.urgent p{margin-top:10px}
+.small,.small li{font-size:16px}
+@media print{.bar,.quick,.idea{display:none}}
+</style>
+<section class="quick"><div class="wrap"><p>Or tap one</p><div>
+<button type="button" data-q="soda"><i>🥤</i>Soda</button><button type="button" data-q="chips"><i>🥔</i>Chips</button><button type="button" data-q="ramen"><i>🍜</i>Ramen</button>
+<button type="button" data-q="candy"><i>🍬</i>Candy</button><button type="button" data-q="pastry"><i>🥐</i>Pastries</button><button type="button" id="places"><i>🍔</i>Fast food</button>
+</div></div></section>
+
+<section class="idea wrap"><h2>What can I eat? 😋</h2>
+<p id="pick" role="status" hidden></p>
+<div class="two"><button class="wide solid" type="button" data-idea="snack">🧀 Snack idea</button><button class="wide solid" type="button" data-idea="lunch">🥪 Lunch idea</button></div>
+</section>
+
+<section class="menu wrap">
+<details id="oops"><summary>😬 Ate the wrong thing?</summary><div class="in">
+<p>One time will not ruin your teeth. Do this:</p>
+<ol><li><b>Drink or swish water.</b></li><li><b>Eat a piece of cheese</b> or drink plain milk.</li><li><b>Wait 30 minutes,</b> then brush.</li></ol>
+<p>Do the same after throwing up.</p></div></details>
+<details id="daily"><summary>🪥 Brushing and drink rules</summary><div class="in">
+<h3>Every night</h3>
+<label class="tick"><input type="checkbox" id="d1"><span><b>An adult brushes their teeth</b> with fluoride toothpaste. Weakest teeth first.</span></label>
+<label class="tick"><input type="checkbox" id="d2"><span><b>Spit, but do not rinse.</b></span></label>
+<label class="tick"><input type="checkbox" id="d3"><span><b>Only water after that,</b> until morning.</span></label>
+<h3>Every day</h3>
+<label class="tick"><input type="checkbox" id="d4"><span><b>Only water</b> between meals and snacks.</span></label>
+<label class="tick"><input type="checkbox" id="d5"><span><b>No juice, soda or sports drinks.</b></span></label>
+<label class="tick"><input type="checkbox" id="d6"><span><b>Brush in the morning too.</b></span></label>
+<p class="small">The checks clear each day. If the dentist just put on fluoride varnish, follow the dentist’s directions for that night.</p></div></details>
+<details id="not-listed"><summary>❓ Food not on the list</summary><div class="in">
+<p>Ask 3 questions:</p>
+<ol><li><b>Is it sour?</b> Or does the label say citric acid, vinegar, lemon or lime?</li><li><b>Is it sweet?</b> Honey, syrup, juice and dried fruit count.</li><li><b>Does it stick?</b> Chewy, gummy, or turns to paste like crackers.</li></ol>
+<p><span class="pill g">👍 Good choice</span> No to all three.</p><p><span class="pill m">🍽️ Only with meals</span> Yes to one. Fresh whole fruit goes here too.</p><p><span class="pill s">🛑 Skip it</span> Yes to two or three.</p>
+<p>Not sure? Give water, plain milk or cheese.</p></div></details>
+<details id="browse"><summary>📋 See all the foods</summary><div class="in">
+<p>Tap a color to see only those foods.</p>
+<div class="rates"><button class="rate g" type="button" data-r="g" aria-pressed="false">
+<i>👍</i>
 <b>Good choice</b><span>Fine for meals and snacks.</span></button>
 <button class="rate m" type="button" data-r="m" aria-pressed="false">
-<svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="35" cy="34" r="22" fill="#ffb3cd"/><circle cx="35" cy="34" r="15" fill="#fff"/><circle cx="30" cy="31" r="5" fill="#cf1530"/><circle cx="40" cy="31" r="5" fill="#cf1530"/><rect x="27" y="38" width="16" height="5" rx="2.500" fill="#1f4fd1"/><path d="M4 12v10M8 12v10M6 22v34M4 22h4" stroke="#1f4fd1" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M63 56V12c-4 4-5 12-4 20h4" stroke="#1f4fd1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#1f4fd1"/></svg>
+<i>🍽️</i>
 <b>Only with meals</b><span>Not as a snack. Give water after.</span></button>
 <button class="rate s" type="button" data-r="s" aria-pressed="false">
-<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 40v24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="25" r="21" fill="#fff"/><circle cx="34" cy="25" r="18" fill="#ff8fb5"/><path d="M34 25c0-6 9-6 9 1s-10 12-17 6-5-19 6-20 18 7 16 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+<i>🛑</i>
 <b>Skip it</b><span>Hard on teeth. If they do eat it: with a meal, then water.</span></button>
-</div></section>
-
-<style>
-#list{padding-block:28px 40px}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
-.top p{font-weight:700}
-nav{display:flex;flex-wrap:wrap;gap:8px}
-nav button{min-height:44px;border:2px solid var(--blue);border-radius:12px;background:var(--field);color:var(--ink);font:600 16px "Nunito Sans",sans-serif;padding:0 12px;cursor:pointer}
-.kind{padding-top:36px;color:var(--blue)}
-summary{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line);cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary h2{font-size:21px;flex:1;padding-block:8px}
-summary span{color:var(--soft)}
-summary::after{content:"";width:10px;height:10px;border:solid var(--blue);border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 6px 6px 4px}
-details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
-.grp h3 small{display:block;font:400 15px/1.3 "Nunito Sans",sans-serif;color:var(--soft)}
-
-.grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:32px}
-.grp li{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-content:start}
-.grp h3{line-height:1.25}
-.pill{background:var(--b);color:var(--c);box-shadow:inset 0 0 0 2px var(--e);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap;align-self:start}
-.grp li p{grid-column:1/-1}
-.tags{color:var(--soft);font-size:15px}
-.choke{font-size:15px;font-weight:700}
-#out:not(.young) .choke{display:none}
-.kid{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.kid input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
-.none{border:2px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
-.none a{font-weight:700}
-</style>
-<main id="list" class="wrap">
-<div class="top"><p id="count" role="status"></p>
-<nav aria-label="Shortcuts"><button type="button" data-go="brand-names">Brand names</button><button type="button" data-go="fast-food-coffee-and-takeout">Fast food</button><button type="button" data-go="not-listed">Food not listed?</button><button type="button" data-go="oops">Ate the wrong thing?</button></nav></div>
-<label class="kid"><input type="checkbox" id="young"> Child under 4? Show choking warnings</label>
-<div id="out"></div>
-<noscript>This page needs JavaScript to show the food list.</noscript>
-</main>
-
-<style>
-.ask{background:var(--band);padding-block:44px}
-.ask ol{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ask li{background:var(--bg);border-radius:18px;padding:18px}
-.ask li p{margin-top:6px}
-.ans{margin-top:20px;display:grid;gap:10px}
-.ans p{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
-@media(max-width:760px){.ask ol{grid-template-columns:1fr}}
-.cols{padding-block:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.cols ul,.cols ol{padding-left:22px;margin:14px 0 0}.cols li{margin-bottom:10px}
-.cols p{margin-top:12px}
-.urgent{background:var(--red);color:#fff;padding-block:32px}
-.urgent p{margin-top:10px;max-width:70ch}
-footer{padding-block:36px 56px;font-size:15px;color:var(--soft)}
-footer h2{color:var(--ink);font-size:22px}
-footer ul{padding-left:20px}footer p{margin-top:10px;max-width:76ch}
-@media print{.bar,.rates,.top,.kid,.sheet{display:none}.grp li{break-inside:avoid}}
-</style>
-<section class="ask" id="not-listed"><div class="wrap">
-<h2>Food not on the list? Ask 3 questions</h2>
-<ol>
-<li><h3>Is it sour?</h3><p>Or does the label say citric acid, vinegar, lemon or lime?</p></li>
-<li><h3>Is it sweet?</h3><p>Honey, syrup, juice and dried fruit all count as sugar.</p></li>
-<li><h3>Does it stick?</h3><p>Chewy, gummy, or turns to paste like crackers.</p></li>
-</ol>
-<div class="ans">
-<p><span class="pill g">Good choice</span> No to all three.</p>
-<p><span class="pill m">Only with meals</span> Yes to one.</p>
-<p><span class="pill s">Skip it</span> Yes to two or three. Fresh whole fruit is the exception: keep serving it with meals.</p>
-<p>Still not sure? Give water, plain milk or cheese.</p>
 </div>
-</div></section>
+<p id="count" role="status" style="margin-top:20px;font-weight:700"></p>
+<div id="out"></div></div></details>
+<details id="more"><summary>💡 More help</summary><div class="in">
+<h3>Put this on your iPhone</h3>
+<ol><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Tap <b>Add to Home Screen.</b></li></ol>
+<h3>Teeth questions</h3>
+<p><b>How much toothpaste?</b> Under 3: a grain of rice. Ages 3 to 6: a pea. Age 7 and up: at least a pea.</p>
+<p><b>Why set snack times?</b> How often teeth meet sugar or acid matters more than how much. Aim for meals and 2 or 3 snacks.</p>
+<p><b>Do they need an alkaline diet?</b> No. What counts is what touches the teeth, and for how long. Do not cut out fruit, grains or whole food groups.</p>
+<label class="tick"><input type="checkbox" id="young"><span>Child under 4? Show choking warnings</span></label></div></details>
+<a class="wide" target="_blank" rel="noopener" href="https://github.com/mattcerniglia/no-cavities/raw/main/fridge-sheet.pdf">🖨️ Print the fridge sheet</a>
+</section>
 
-<div class="wrap cols">
-<section><h2>Why the daily rules help</h2>
-<ol>
-<li><b>Set meals and 2 or 3 snacks.</b> No food or drinks except water in between. How often teeth meet sugar or acid matters more than how much.</li>
-<li><b>Water in the cup.</b> Tap water with fluoride is best.</li>
-<li><b>Brush twice a day with fluoride toothpaste.</b> Under 3: a smear the size of a grain of rice. Ages 3 to 6: the size of a pea. Age 7 and up: at least the size of a pea. Spit it out, but do not rinse with water. An adult should help until age 7 or 8. For a child with cavities, keep doing the bedtime brushing after that.</li>
-<li><b>Wait before brushing after acidic food.</b> At least 30 minutes. An hour is better.</li>
-<li><b>After bedtime brushing, only water.</b> Milk and juice in bed sit on teeth all night.</li>
-</ol></section>
-<section id="oops"><h2>They ate something on the skip list?</h2>
-<p>One time will not ruin their teeth. Do this:</p>
-<ol>
-<li>Have them drink or swish plain water.</li>
-<li>Give a piece of cheese or some plain milk.</li>
-<li>Wait at least 30 minutes, then brush as normal.</li>
-</ol>
-<p>Do the same after throwing up. Stomach acid is very strong.</p></section>
-<section><h2>Easy snacks</h2>
-<ul>
-<li>Cheese stick and cucumber slices</li>
-<li>Plain yogurt</li>
-<li>Boiled egg</li>
-<li>Melon and cheese</li>
-<li>Carrots or bell pepper with ranch or hummus</li>
-<li>Turkey rolled around cheese</li>
-<li>Celery with cream cheese</li>
-</ul></section>
-<section><h2>Do they need an “alkaline diet”?</h2>
-<p>No. What counts is what touches the teeth, and for how long. Sour food wears enamel directly. Sugar and starch feed germs that make acid.</p>
-<p>Do not cut out fruit, grains or whole food groups. Children need them to grow. Serve them at meals.</p></section>
-</div>
+<section class="urgent"><div class="wrap"><h2>When to get help</h2>
+<p><b>Call the dentist</b> for tooth pain, a broken tooth, a pimple on the gum, or pain with hot, cold or sweet food.</p>
+<p><b>Call 911 or go to the ER</b> for face or jaw swelling with fever, or trouble breathing or swallowing.</p></div></section>
 
-<section class="wrap" style="padding-bottom:44px"><h2>Put it on the fridge</h2><p style="margin:12px 0 16px">One page with the daily rules, the most common foods, and room to write in your own.</p><a class="sheet" href="https://github.com/mattcerniglia/no-cavities/raw/main/fridge-sheet.pdf">Download the fridge sheet</a></section>
-
-<section class="urgent"><div class="wrap">
-<h2>When to get help</h2>
-<p><b>Call the dentist soon</b> for tooth pain, a chipped or crumbling tooth, a pimple on the gum, or pain with hot, cold or sweet food.</p>
-<p><b>Go to the emergency room or call 911</b> for swelling of the face or jaw with fever, or any trouble breathing or swallowing.</p>
-</div></section>
-
-<footer><div class="wrap">
-<h2>About this guide</h2>
+<footer class="wrap menu"><details><summary>About this guide</summary><div class="in small">
 <p>General information, not medical advice. If the child’s dentist or doctor says something different, follow them. This guide does not cover allergies. The ratings are cautious on purpose, for children whose teeth are already at risk. They are a judgment based on the sources below, not an official score.</p>
 <ul>
 <li><a href="https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth">American Dental Association: dietary acids and your teeth</a></li>
@@ -213,12 +181,15 @@ footer ul{padding-left:20px}footer p{margin-top:10px;max-width:76ch}
 </ul>
 <p>Brand names are listed only to help you find foods, and belong to their owners. Brands are rated by the type of product, not by lab tests. Recipes and menus change, so check the label and ask the restaurant. Store brands get the same answer as the name brand.</p>
 <p>Last reviewed December 2026.</p>
-</div></footer>
+</div></details></footer>
+</div>
+<noscript>This page needs JavaScript to show the food list.</noscript>
 
 <script src="foods.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
+const FACE = { g: "👍", m: "🍽️", s: "🛑", k: "💊" };
 const RATE = { g: "Good choice", m: "Only with meals", s: "Skip it", k: "Keep giving it" };
 const TAG = { a: "acidic", u: "sugary", t: "sticks to teeth" };
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
@@ -245,10 +216,11 @@ const stem = w => w.length < 4 ? w : w.replace(/oes$/, "o").replace(/ies$/, "y")
 // Everyday words that also appear in brand names: show the plain food first
 const GENERIC = new Set(Object.entries(FOODS).filter(([g]) => !/^(Brand|Fast food)/.test(g)).flatMap(([, r]) => r.flatMap(x => norm(x[0]).split(" ").map(stem))).filter(w => w !== "goldfish"));
 
+const plain = f => !/^(Brand|Fast food)/.test(f.group);
 // 0 = no match; higher = better
 function score(f, t) {
   const s = stem(t);
-  if (f.nameWords.some(w => stem(w) === s)) return f.nameWords[0] && stem(f.nameWords[0]) === s ? 5 : 4;
+  if (f.nameWords.some(w => stem(w) === s)) return stem(f.nameWords[0]) === s && plain(f) ? 5 : 4;
   if (f.nameWords.some(w => w.startsWith(s))) return 3;
   if (f.words.some(w => stem(w) === s)) return 2;
   if (f.words.some(w => w.startsWith(s))) return 1;
@@ -259,12 +231,12 @@ function find(q) {
   const place = Object.keys(PLACES).find(p => PLACES[p].includes(norm(q)));
   if (place) {
     const [first, ...rest] = all.filter(f => f.group === "Fast food: " + place);
-    return { hits: [first, ...rest.sort((a, b) => "gmsk".indexOf(a.r) - "gmsk".indexOf(b.r))], exact: true };
+    return { place, hits: [first, ...rest.sort((a, b) => "gmsk".indexOf(a.r) - "gmsk".indexOf(b.r))], exact: true };
   }
   let toks = norm(q).split(" ").filter(Boolean);
   const kept = toks.filter(t => !STOP.has(t));
   if (kept.length) toks = kept;
-  const rank = fn => all.map(f => [f, fn(f)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const rank = fn => all.map(f => [f, fn(f)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || plain(b[0]) - plain(a[0]) || a[0].nameWords.length - b[0].nameWords.length).map(x => x[0]);
   let hits = rank(f => { const s = toks.map(t => score(f, t)); if (!s.every(Boolean)) return 0;
     // Plain foods and brands come before restaurant items, unless the restaurant was typed too
     const eatingOut = f.group.startsWith("Fast food"), named = eatingOut && toks.some(t => norm(PLACES[f.group.slice(11)].join(" ")).split(" ").includes(t));
@@ -274,7 +246,7 @@ function find(q) {
     const key = toks.map(stem).join(" ");
     const flat = squash(q), brand = f => f.group.startsWith("Brand") && flat.length > 3 && squash(f.name).includes(flat);
     const same = f => !f.group.startsWith("Fast food") && (norm(f.name.split(",")[0]).split(" ").map(stem).join(" ") === key || (!GENERIC.has(key) && brand(f)));
-    return { hits: [...hits.filter(same), ...hits.filter(f => !same(f))], exact: true };
+    return { hits: [...hits.filter(same), ...hits.filter(f => !same(f))], exact: true, same: hits.filter(same) };
   }
   hits = rank(f => toks.reduce((n, t) => n + (t.length > 2 ? score(f, t) : 0), 0));
   if (!hits.length) hits = rank(f => Math.max(...toks.map(t => t.length < 4 ? 0 :
@@ -282,59 +254,116 @@ function find(q) {
   return { hits: hits.slice(0, 8), exact: false };
 }
 
-const row = (f, where) => `<li><h3>${esc(f.name)}${where === true && f.group.startsWith("Fast food") ? `<small>${esc(f.group.slice(11))}</small>` : ""}</h3><span class="pill ${f.r}">${RATE[f.r]}</span><p>${esc(f.text)}</p>` +
-  (f.tags ? `<p class="tags">Why: ${[...f.tags].map(t => TAG[t]).join(", ")}</p>` : "") +
-  (f.choke ? `<p class="choke">${esc(CHOKE[f.choke])}</p>` : "") + `</li>`;
-const slug = g => norm(g).replace(/ /g, "-");
-const n = c => c === 1 ? "1 food" : c + " foods";
 
+// What to give instead of a "Skip it" food. The first line that matches is used.
+const DRINK = "Plain milk or water.", TREAT = "A small plain ice cream or plain chocolate, right after a meal.", CRUNCH = "Cheese crisps, nuts or pork rinds.";
+const SWAPS = [
+  [/vitamins?\b|cough/, ""],
+  [/rice cake|chocolate-covered pretzel|graham crackers|animal crackers/, CRUNCH],
+  [/sparkling|lacroix/, "Plain sparkling water with a meal, or regular water."],
+  [/soda|coke|cola\b|pepsi|sprite|dew\b|dr\.? pepper|fanta|root beer|ginger ale|poppi|baja|fountain/, "Plain milk or water. If you like the fizz, plain sparkling water with a meal."],
+  [/hot chocolate|chocolate milk|strawberry milk|nesquik|steamer|ovaltine|latte/, "Plain milk, cold or warm."],
+  [/milkshake|shakes?\b|mcflurry|blizzard|frapp/, "A small plain ice cream in a cup, right after a meal."],
+  [/popsicle|fudgsicle|italian ice|frozen yogurt|outshine/, "Freeze plain yogurt, or have a small plain ice cream right after a meal."],
+  [/yogurt|gurt|danimals|chobani|pudding|jell-o|gelatin/, "Plain yogurt. Add a few berries at a meal."],
+  [/juice/, DRINK],
+  [/buddy fruits|gogo|pouch|raisins$|dried|craisin|fruit snacks|fruit leather|roll-up|by the foot|gushers|fruit cup|canned fruit|applesauce|fruit bars|black forest|lemons and/, "Melon or watermelon. Or a fresh apple at a meal."],
+  [/juice|lemonade|limeade|fruit punch|hawaiian punch|kool|gatorade|powerade|\bteas?\b|snapple|energy|red bull|ghost|electrol|liquid i|slush|slurpee|icee|smoothie|prime|bodyarmor|refresher|coolatta|water\b|drinks?\b|capri|honest kids|sunny|little hug|minute maid|crystal light|v8|naked|squirt|fruit2o|good2grow|\bbai\b|tampico|nectar|gold peak|kombucha|mate\b|misty|coffee|boba|pearls/, DRINK],
+  [/peanut butter and jelly|pb&j|uncrustables/, "Peanut butter with no added sugar on whole wheat, at a meal."],
+  [/cereal|cheerios|loops|flakes|charms|toast crunch|cap'n|pebbles|cocoa puffs|raisin bran|mini-wheats|golden grahams|apple jacks|krave|oatmeal|honey bunches|cinnamon life/, "Plain Cheerios with milk, or eggs."],
+  [/pastr|pancake|hotcake|toast sticks|muffin|donut|cinnamon roll|danish|loaf|scone|biscuit$|biscuits$|pop-tart|little bites|pan dulce|snackin/, "An egg and cheese sandwich, or eggs."],
+  [/orange, sweet and sour/, "Grilled chicken or broccoli beef."],
+  [/wings/, "Plain or garlic parmesan wings."],
+  [/roasted|candied nuts/, "Plain nuts."],
+  [/jelly bel|bit-o|dots|candy|gum\b|gummy|gummies|lolli|sour|warhead|skittles/, "A cheese stick. For a treat, plain chocolate right after a meal."],
+  [/syrup|jam|jelly|^honey$|fluff|nutella|hazelnut|butterworth/, "Butter, cream cheese, or peanut butter with no added sugar."],
+  [/sauce/, "Ranch."],
+  [/pickle|vinegar|vinaigrette/, "Fresh cucumber, or ranch."],
+  [/tajin|sugar and brown|cool whip|icing/, "Leave it off."],
+  [/pretzel/, "Cheese crisps, nuts or pork rinds. At the mall, a plain soft pretzel with cheese dip at a meal."],
+  [/cookie|cake|brownie|\bpies?\b|dessert|oreo|debbie|teddy|treats|turnover|churro|twists|insomnia|milano|butter and vienna|yan yan|moon pie|drumstick|dunkaroos|madeleine|kit kat|snickers|bueno/, TREAT],
+  [/chip|cracker|goldfish|cheez|cheeto|dorito|takis|pringle|frito|funyun|puff|straws|ritz|triscuit|bunnies|combos|chex mix|bugles|booty|cheese balls|hot fries|lay's|biskit|boomchick|popcorn|cracker jack/, CRUNCH],
+  [/\bbars?\b|granola|trail mix|belvita|newton|larabar/, "Plain nuts and a cheese stick."],
+  [/acai/, "Plain yogurt with a few berries, at a meal."],
+  [/./, "A cheese stick. For a treat, plain chocolate right after a meal."],
+];
+const swap = f => f.r === "s" ? SWAPS.find(([re]) => re.test(f.name.toLowerCase()))[1] : "";
+const DO = { g: "", m: "At a meal, not as a snack. Then water.", s: "", k: "" };
+const where = f => f.group.startsWith("Fast food") ? `<small>${esc(f.group.slice(11))}</small>` : "";
+const choke = f => f.choke ? `<p class="choke">${esc(CHOKE[f.choke])}</p>` : "";
+
+const big = f => `<section class="big ${f.r}"><strong><i>${FACE[f.r]}</i>${RATE[f.r]}</strong><h2>${esc(f.name)}${where(f)}</h2>` +
+  (DO[f.r] && f.name !== "Best order" ? `<p class="now">${DO[f.r]}</p>` : "") + `<p>${esc(f.text)}</p>${choke(f)}` +
+  (swap(f) ? `<div class="swap"><b>😋 Have this instead</b>${esc(swap(f))}</div>` : "") + `</section>`;
+const row = f => `<li><h3>${esc(f.name)}${where(f)}</h3><span class="pill ${f.r}">${FACE[f.r]} ${RATE[f.r]}</span><p>${esc(f.text)}</p>${choke(f)}</li>`;
+const rows = l => `<ul class="rows">${l.map(row).join("")}</ul>`;
+const slug = g => norm(g).replace(/ /g, "-");
+
+function show(html) { $("answer").innerHTML = html; $("answer").hidden = false; $("home").hidden = true; $("clear").hidden = false; scrollTo(0, 0); }
+function home() { $("answer").hidden = true; $("home").hidden = false; $("clear").hidden = true; }
+
+let all5 = false;
+function search() {
+  const q = $("q").value.trim();
+  if (!q) return home();
+  const { hits, exact, same = [], place } = find(q);
+  const help = `<button class="wide" type="button" data-help>Check it with 3 questions</button>`;
+  if (!exact) return show(`<h2 class="lead">${hits.length ? "Did you mean one of these?" : `“${esc(q)}” is not on the list`}</h2>${rows(hits)}${help}`);
+  if (place) return show(`<h2 class="lead" style="margin-bottom:12px">${esc(place)}: ask for this</h2><section class="big g"><h2 style="margin:0">😋 Best order</h2><p>${esc(hits[0].text)}</p></section><h2 class="lead">The rest of the menu</h2>${rows(hits.slice(1))}`);
+  // Two kinds with two different answers, such as plain and flavored yogurt: ask which one
+  const pick = same.length > 1 && new Set(same.map(f => f.r)).size > 1 ? same : null;
+  const rest = hits.filter(f => pick ? !pick.includes(f) : f !== hits[0]), few = all5 ? rest : rest.slice(0, 4);
+  show((pick ? `<h2 class="lead">Which kind?</h2>${rows(pick)}` : big(hits[0])) +
+    (rest.length ? `<h2 class="lead">Not that one?</h2>${rows(few)}` : "") +
+    (few.length < rest.length ? `<button class="wide" type="button" data-all>Show ${rest.length - few.length} more</button>` : ""));
+}
+const ask = q => { $("q").value = q; all5 = false; search(); };
+$("q").addEventListener("input", () => { all5 = false; search(); });
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") $("q").blur(); });
+$("clear").addEventListener("click", () => { $("q").value = ""; home(); scrollTo(0, 0); });
+document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => ask(b.dataset.q)));
+$("places").addEventListener("click", () => show(`<h2 class="lead">Where are you?</h2>${Object.keys(PLACES).map(p => `<button class="wide" type="button" data-place="${esc(PLACES[p][0])}">${esc(p)}</button>`).join("")}`));
+$("answer").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if ("all" in b.dataset) { all5 = true; const y = scrollY; search(); scrollTo(0, y); }
+  else if (b.dataset.place) ask(b.dataset.place);
+  else { $("q").value = ""; home(); $("not-listed").open = true; $("not-listed").scrollIntoView(); }
+});
+
+const IDEAS = {
+  snack: ["Cheese stick and cucumber slices", "Plain yogurt with cinnamon", "Boiled egg and cheese cubes", "Watermelon and cheese", "Carrots with ranch", "Turkey rolled around cheese", "Celery with cream cheese", "Cheese crisps and bell pepper strips", "Pork rinds and guacamole", "Plain nuts and a cheese stick", "Snap peas with hummus", "Edamame with a little salt", "Cantaloupe and cottage cheese", "Ham rolled around cream cheese"],
+  lunch: ["Turkey and cheese on whole wheat, cucumber, melon", "Ramen with an egg, plus green beans", "Quesadilla with chicken, black beans, avocado", "Grilled cheese and chicken noodle soup", "Leftover chicken, carrots with ranch, cheese stick", "Tuna salad on whole wheat, celery, cheese cubes", "Mac and cheese with broccoli", "Hard-boiled eggs, cheese, bell pepper, whole-wheat toast", "Ham and cheese roll-ups, snap peas, plain yogurt", "Hamburger patty with cheese, green beans, melon"],
+};
+const last = {};
+document.querySelectorAll("[data-idea]").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.idea, l = IDEAS[k]; let i;
+  do i = Math.floor(Math.random() * l.length); while (i === last[k]);
+  last[k] = i;
+  $("pick").innerHTML = `${esc(l[i])}<small>${k === "lunch" ? "With plain milk or water." : "With water."} Tap again for another.</small>`;
+  $("pick").hidden = false;
+}));
+
+// The full list, built only when it is opened
 let rate = "";
 function draw() {
-  const q = $("q").value.trim();
-  $("clear").hidden = !q;
-  document.querySelector("nav").hidden = document.querySelector(".kid").hidden = !!q;
   document.querySelectorAll(".rate").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === rate));
-  if (q) {
-    const { hits, exact } = find(q);
-    $("count").textContent = exact ? `${n(hits.length)} for “${q}”` : `No exact match for “${q}”`;
-    $("out").innerHTML = (exact ? "" : `<div class="none"><p>Use the <a href="#not-listed">3 questions</a> to check it yourself.${hits.length ? " Or did you mean one of these?" : ""}</p></div>`) +
-      (hits.length ? `<div class="grp" style="padding-top:0"><ul>${hits.map(f => row(f, true)).join("")}</ul></div>` : "");
-    return;
-  }
   const shown = all.filter(f => !rate || f.r === rate);
-  $("count").textContent = rate ? `${n(shown.length)}: ${RATE[rate].toLowerCase()}` : `All ${n(shown.length)}`;
+  $("count").textContent = rate ? `${shown.length} foods: ${RATE[rate].toLowerCase()}` : `All ${shown.length} foods`;
   const sortKey = g => g.startsWith("Fast food") ? 2 : g.startsWith("Brand") ? 1 : 0;
+  const kinds = ["Foods and drinks", "Brand names", "Fast food, coffee and takeout"];
   const groups = Object.keys(FOODS).filter(g => shown.some(f => f.group === g)).sort((a, b) => sortKey(a) - sortKey(b));
-  let last = "";
-  const kind = g => g.startsWith("Brand") ? "Brand names" : g.startsWith("Fast food") ? "Fast food, coffee and takeout" : "Foods and drinks";
-  const head = g => kind(g) === last ? "" : `<h2 class="kind" id="${slug(last = kind(g))}">${last}</h2>`;
-  $("out").innerHTML = groups.map(g => `${head(g)}<details class="grp" id="${slug(g)}"><summary><h2>${esc(g.replace(/^Fast food: /, "").replace(/^Brand-name (.)/, (m, c) => c.toUpperCase()))}</h2><span>${shown.filter(f => f.group === g).length}</span></summary><ul>${shown.filter(f => f.group === g).map(f => row(f)).join("")}</ul></details>`).join("");
+  let k = -1;
+  $("out").innerHTML = groups.map(g => {
+    const l = shown.filter(f => f.group === g), title = g.replace(/^Fast food: /, "").replace(/^Brand-name (.)/, (m, c) => c.toUpperCase());
+    return (sortKey(g) !== k ? `<h3 class="kind">${kinds[k = sortKey(g)]}</h3>` : "") + `<details class="grp" id="${slug(g)}"><summary>${esc(title)}<span>${l.length}</span></summary>${rows(l)}</details>`;
+  }).join("");
 }
-const toTop = () => { const y = document.querySelector(".bar").offsetTop; if (scrollY > y) $("list").scrollIntoView(); };
-
-$("q").addEventListener("input", () => { rate = ""; draw(); toResults(); });
-function toResults() {
-  // Keep the first answer in view just under the search box
-  if ($("q").value.trim()) $("list").scrollIntoView();
-}
-$("q").addEventListener("keydown", e => { if (e.key === "Enter") $("q").blur(); });
-$("clear").addEventListener("click", () => { $("q").value = ""; draw(); $("q").focus(); });
-document.querySelectorAll(".rate").forEach(b => b.addEventListener("click", () => {
-  rate = rate === b.dataset.r ? "" : b.dataset.r; $("q").value = ""; draw(); toTop();
-}));
-$("young").addEventListener("change", e => $("out").classList.toggle("young", e.target.checked));
-document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
-  if ($("q").value || rate) { $("q").value = ""; rate = ""; draw(); }
-  $(b.dataset.go).scrollIntoView();
-}));
-addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
-draw();
-
-// On the live site, download the copy that sits next to this page
-if (location.hostname.endsWith("github.io")) document.querySelectorAll(".sheet").forEach(a => { a.href = "fridge-sheet.pdf"; a.download = "fridge-sheet.pdf"; });
+$("browse").addEventListener("toggle", () => { if ($("browse").open && !$("out").innerHTML) draw(); });
+document.querySelectorAll(".rate").forEach(b => b.addEventListener("click", () => { rate = rate === b.dataset.r ? "" : b.dataset.r; draw(); }));
+$("young").addEventListener("change", e => document.body.classList.toggle("young", e.target.checked));
 
 // Daily checklist: saved on this device only, cleared when the date changes
-const boxes = [...document.querySelectorAll(".daily input")];
+const boxes = [...document.querySelectorAll("#daily input")];
 const today = () => new Date().toLocaleDateString("en-CA");
 let day = "";
 function loadDay() {
@@ -349,6 +378,7 @@ boxes.forEach(b => b.addEventListener("change", () => {
 }));
 document.addEventListener("visibilitychange", loadDay);
 loadDay();
+if (location.hostname.endsWith("github.io")) document.querySelector("a.wide").href = "fridge-sheet.pdf";
 }
 </script>
 </body>
