@@ -79,12 +79,16 @@ select{height:46px;border:2px solid var(--line);border-radius:12px;background:va
 .grp li p{grid-column:1/-1}
 .tags{color:var(--soft);font-size:15px}
 .choke{font-size:15px;font-weight:700}
+#out:not(.young) .choke{display:none}
+.kid{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.kid input{width:22px;height:22px;margin:0;accent-color:var(--g)}
 .none{border:2px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
 .none a{font-weight:700}
 </style>
 <main id="list" class="wrap">
 <div class="top"><p id="count" role="status"></p>
 <select id="jump" aria-label="Jump to a food group"><option value="">Jump to a food group</option></select></div>
+<label class="kid"><input type="checkbox" id="young"> Child under 4? Show choking warnings</label>
 <div id="out"></div>
 <noscript>This page needs JavaScript to show the food list.</noscript>
 </main>
@@ -128,7 +132,7 @@ footer ul{padding-left:20px}footer p{margin-top:10px;max-width:76ch}
 <ol>
 <li><b>Set meals and 2 or 3 snacks.</b> No food or drinks except water in between. How often teeth meet sugar or acid matters more than how much.</li>
 <li><b>Water in the cup.</b> Tap water with fluoride is best.</li>
-<li><b>Brush twice a day with fluoride toothpaste.</b> Under 3: a smear the size of a grain of rice. Ages 3 to 6: the size of a pea. An adult should help until age 7 or 8.</li>
+<li><b>Brush twice a day with fluoride toothpaste.</b> Under 3: a smear the size of a grain of rice. Ages 3 to 6: the size of a pea. Age 7 and up: at least the size of a pea. Spit it out, but do not rinse with water. An adult should help until age 7 or 8, then keep checking.</li>
 <li><b>Wait before brushing after acidic food.</b> At least 30 minutes. An hour is better.</li>
 <li><b>After bedtime brushing, only water.</b> No milk or juice in bed.</li>
 </ol></section>
@@ -266,6 +270,7 @@ $("clear").addEventListener("click", () => { $("q").value = ""; draw(); $("q").f
 document.querySelectorAll(".rate").forEach(b => b.addEventListener("click", () => {
   rate = rate === b.dataset.r ? "" : b.dataset.r; $("q").value = ""; draw(); toTop();
 }));
+$("young").addEventListener("change", e => $("out").classList.toggle("young", e.target.checked));
 $("jump").addEventListener("change", e => { const el = $(e.target.value); if (el) el.scrollIntoView(); e.target.value = ""; });
 draw();
 }
